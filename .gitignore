@@ -5,4 +5,7 @@ local.properties
 *.keystore
 keystore.properties
 .idea/
+*.iml
 __pycache__/
+/site/feed.json
+/site/state.json

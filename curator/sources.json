@@ -1,0 +1,91 @@
+[
+ {
+  "name": "Good News Network",
+  "url": "https://www.goodnewsnetwork.org/feed/",
+  "region": "world",
+  "lang": "en",
+  "trusted": true,
+  "home": "https://www.goodnewsnetwork.org/"
+ },
+ {
+  "name": "Positive News",
+  "url": "https://www.positive.news/feed/",
+  "region": "world",
+  "lang": "en",
+  "trusted": true,
+  "home": "https://www.positive.news/"
+ },
+ {
+  "name": "Reasons to be Cheerful",
+  "url": "https://reasonstobecheerful.world/feed/",
+  "region": "world",
+  "lang": "en",
+  "trusted": true,
+  "home": "https://reasonstobecheerful.world/"
+ },
+ {
+  "name": "The Optimist Daily",
+  "url": "https://www.optimistdaily.com/feed/",
+  "region": "world",
+  "lang": "en",
+  "trusted": true,
+  "home": "https://www.optimistdaily.com/"
+ },
+ {
+  "name": "Good Good Good",
+  "url": "https://www.goodgoodgood.co/articles/rss.xml",
+  "region": "world",
+  "lang": "en",
+  "trusted": true,
+  "home": "https://www.goodgoodgood.co/"
+ },
+ {
+  "name": "ScienceDaily",
+  "url": "https://www.sciencedaily.com/rss/top/science.xml",
+  "region": "world",
+  "lang": "en",
+  "home": "https://www.sciencedaily.com/"
+ },
+ {
+  "name": "BBC Science",
+  "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+  "region": "world",
+  "lang": "en",
+  "home": "https://www.bbc.com/news/science_and_environment"
+ },
+ {
+  "name": "Nauka w Polsce",
+  "url": "https://naukawpolsce.pl/rss.xml",
+  "region": "pl",
+  "lang": "pl",
+  "home": "https://naukawpolsce.pl/"
+ },
+ {
+  "name": "Google News: odkrycia (PL)",
+  "url": "https://news.google.com/rss/search?q=odkrycie+OR+prze%C5%82om+OR+sukces+naukowc%C3%B3w&hl=pl&gl=PL&ceid=PL:pl",
+  "region": "pl",
+  "lang": "pl",
+  "home": "https://news.google.com/"
+ },
+ {
+  "name": "Google News: pomoc i zbiórki (PL)",
+  "url": "https://news.google.com/rss/search?q=zbi%C3%B3rka+OR+wolontariusze+OR+charytatywna+uratowali&hl=pl&gl=PL&ceid=PL:pl",
+  "region": "pl",
+  "lang": "pl",
+  "home": "https://news.google.com/"
+ },
+ {
+  "name": "Google News: gospodarka (PL)",
+  "url": "https://news.google.com/rss/search?q=spadek+bezrobocia+OR+wzrost+PKB+OR+rekordowy+eksport&hl=pl&gl=PL&ceid=PL:pl",
+  "region": "pl",
+  "lang": "pl",
+  "home": "https://news.google.com/"
+ },
+ {
+  "name": "Google News: breakthroughs (world)",
+  "url": "https://news.google.com/rss/search?q=breakthrough+OR+discovery+OR+%22good+news%22&hl=en&gl=US&ceid=US:en",
+  "region": "world",
+  "lang": "en",
+  "home": "https://news.google.com/"
+ }
+]
