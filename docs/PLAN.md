@@ -31,3 +31,6 @@ Przechodzi tylko news wyraźnie podnoszący na duchu: konkretne odkrycie lub suk
 4. Pierwszy build apki w CI, poprawki, test na urządzeniu.
 5. UI: ulubione, szukanie, tryb ciemny (są w szkielecie), polish, ikona i grafiki.
 6. Zamknięty test na Play, polityka prywatności, publikacja.
+
+## Dokumentacja planistyczna
+Szczegóły: [README dokumentacji](README.md): architektura C4, ADR-y, roadmapa, SWOT, rejestr ryzyk, lista funkcji (MoSCoW/RICE).
