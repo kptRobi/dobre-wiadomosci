@@ -1,0 +1,11 @@
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml
+__pycache__/
+/site/feed.json
+/site/state.json

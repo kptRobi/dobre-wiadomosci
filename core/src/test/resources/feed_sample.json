@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "generated": "2026-12-12T23:00:00Z",
+ "sources": [
+  {
+   "name": "Demo",
+   "url": "https://example.org/"
+  }
+ ],
+ "count": 2,
+ "items": [
+  {
+   "id": "4449401bb49d",
+   "title": "PL Naukowcy z Krakowa odkryli nowy sposób recyklingu baterii",
+   "summary": "Skrót.",
+   "url": "https://example.org/a/1?utm_source=x",
+   "source": "Demo",
+   "region": "pl",
+   "lang": "pl",
+   "published": "2026-12-12T19:57:58Z"
+  },
+  {
+   "id": "5130903342a6",
+   "title": "PL Rząd zapowiada zmiany w przepisach",
+   "summary": "Skrót.",
+   "url": "https://example.org/a/6",
+   "source": "Demo",
+   "region": "pl",
+   "lang": "pl",
+   "published": "2026-12-12T16:57:58Z"
+  }
+ ]
+}
