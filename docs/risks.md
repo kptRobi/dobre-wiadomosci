@@ -16,8 +16,10 @@ Skala: prawdopodobieństwo P (1 bardzo niskie … 5 bardzo wysokie) i wpływ I (
 | R-09 | **Zależność od jednego dostawcy LLM**: wycofanie modelu, zmiana cen/limitów, przerwa w usłudze | Dostawca | 3 | 3 | **9** | Model w zmiennej `CURATOR_MODEL`, cienka warstwa `llm.py`, monitoring kosztu; testy z podstawionym „modelem” | Przełączenie na inny model/dostawcę; apka dalej pokazuje cache | E-mail o wycofaniu modelu; błędy 4xx | Robert |
 | R-14 | **Za mało newsów, zwłaszcza polskich** (fail-closed + tylko 3 polskie źródła) | Produkt | 3 | 3 | **9** | Dodać polskie źródła (B-08), alarm „< N newsów / tydzień” (B-12), możliwość złagodzenia kryteriów po pomiarze | Informacja w apce o przerwie; więcej źródeł światowych tłumaczonych | < 5 newsów / tydz. | Robert |
 | R-05 | **Źródła padają lub zmieniają format RSS** | Techniczne | 4 | 2 | **8** | Kurator toleruje awarie pojedynczych źródeł, raport przebiegu z liczbą błędów źródeł (B-12), przegląd co miesiąc | Podmiana lub usunięcie źródła | „BŁĄD źródła” 3 przebiegi z rzędu | Robert |
-| R-07 | **Prywatność i zgodność (RODO, Data safety)**: niezgodność deklaracji z zachowaniem apki, brak kontaktu w polityce | Prawne | 2 | 4 | **8** | Apka bez kont i bez analityki własnej; Data safety zgodne z kodem; polityka z kontaktem (B-18); przegląd bibliotek zależnych pod kątem zbierania danych | Poprawka deklaracji i wydanie | Zmiana biblioteki lub funkcji zbierającej dane | Robert |
+| R-07 | **Prywatność i zgodność (RODO, Data safety)**: niezgodność deklaracji z zachowaniem apki, brak kontaktu w polityce; od ADR-0009 także zbieranie anonimowych zdarzeń (ocena: wzrost prawdopodobieństwa) | Prawne | 3 | 4 | **12** | Apka bez kont, zdarzenia tylko anonimowe i zagregowane (ADR-0009), przełącznik „nie wysyłaj statystyk” (F-25); Data safety i polityka zgodne z kodem; polityka z kontaktem (B-18); przegląd bibliotek zależnych pod kątem zbierania danych | Poprawka deklaracji i wydanie | Zmiana biblioteki lub funkcji zbierającej dane | Robert |
 | R-10 | **Adres feedu związany z GitHubem** (zmiana nazwy repo/konta, limity Pages, zmiana polityki) | Techniczne | 2 | 4 | **8** | Własna domena lub przekierowanie (B-23), adres feedu jako parametr buildu, nazwa repo zamrożona po publikacji | Wydanie apki z nowym adresem; stare wersje zostają na cache | Zmiana warunków GitHub | Robert |
+| R-17 | **Pętla popularności**: ranking po CTR promuje clickbait i „słodkie” tytuły, spłaszcza treść, nowe newsy nie dostają szansy | Produkt | 3 | 3 | **9** | Popularność tylko układa kolejność już zaakceptowanych newsów (ADR-0006, ADR-0009); jakość i świeżość w iloczynie; miejsca na eksplorację; wygładzenie małych liczb; przegląd rankingu w próbce | Wyłączenie wagi popularności (flaga w kuratorze) | Top 10 zdominowany przez jedno źródło lub temat | Robert |
+| R-18 | **Nadużycia endpointu zdarzeń**: sztuczne podbijanie liczników, spam, koszty serverless | Bezpieczeństwo | 3 | 2 | **6** | Limity zapytań, przycinanie odstających, mała waga pojedynczego urządzenia, brak danych osobowych w endpoincie, limity kosztów w usłudze | Reset liczników, blokada endpointu | Nienaturalny skok zliczeń | Robert |
 | R-03 | **Przekroczenie kosztu API** (błąd pętli, wzrost liczby źródeł, droższy model) | Finansowe | 2 | 3 | **6** | Sufit `--max-candidates`, limit wydatków w Console, pamięć odrzuceń, miesięczny przegląd kosztu | Wstrzymanie workflow; obniżenie limitu | Koszt > 5 USD / mies. | Robert |
 | R-08 | **Prompt injection z treści RSS** (zły wydawca lub atak manipuluje oceną) | Bezpieczeństwo | 2 | 3 | **6** | Treść jako dane, ścisły schemat odpowiedzi, brak narzędzi/akcji po stronie modelu (tylko klasyfikacja), testy (B-11), `trusted` tylko dla sprawdzonych źródeł | Usunięcie źródła, wycofanie newsa | Dziwna treść w próbce | Robert |
 
@@ -27,8 +29,8 @@ Skala: prawdopodobieństwo P (1 bardzo niskie … 5 bardzo wysokie) i wpływ I (
 |---|---|---|---|---|
 | 5 | | | | |
 | 4 | R-05 | R-11, R-16 | | R-01 |
-| 3 | | R-09, R-14 | R-02, R-04, R-12, R-15 | R-06 |
-| 2 | | R-03, R-08 | R-07, R-10 | R-13 |
+| 3 | | R-09, R-14, R-17 | R-02, R-04, R-07, R-12, R-15 | R-06 |
+| 2 | R-18 | R-03, R-08 | R-10 | R-13 |
 
 ## Proces
 

@@ -20,13 +20,14 @@ Szacunki w „dniach roboczych” (dr) dla jednej osoby, ~10 h tygodniowo, więc
 | 2 | M2 Źródła i prawo | Zweryfikowana i legalna lista źródeł | Każde z 12 źródeł ma wpis w rejestrze (adres działa, regulamin/licencja sprawdzone, werdykt: tak/nie/pytać); źródła z „nie” usunięte; ≥ 3 polskie źródła działające; dopisane brakujące polskie | 4 dr |
 | 3 | M3 Jakość treści | Zmierzona jakość oceny | Zbiór ≥ 100 oznaczonych przykładów (ręcznie przez Roberta); skrypt ewaluacji (precyzja, czułość, fałszywe weto); precyzja ≥ 95% na zbiorze; odsetek halucynacji w skrótach ≤ 2% w próbce 50; decyzja o modelu na podstawie liczb | 6 dr |
 | 4 | M4 Apka działa | Pierwszy test na urządzeniu | APK uruchomiony na ≥ 2 telefonach (różne wersje Androida); sync, offline, odświeżanie w tle, otwieranie linków sprawdzone wg listy kontrolnej; brak crashy w 3 dniach użycia; naprawione błędy blokujące | 5 dr |
+| 4b | M4b Ranking i zdarzenia | Zbieranie anonimowych zdarzeń i ranking popularności (Must, ADR-0009) | ADR-0009 przyjęty (po decyzji o prywatności); endpoint zdarzeń działa i ma limity; apka wysyła paczki zdarzeń, kurator wylicza `rank_score` i zapisuje go w feedzie; zimny start działa na ocenie LLM i świeżości; test odporności na nadużycia; polityka prywatności i Data safety zaktualizowane | 7 dr |
 | 5 | M5 Produkt | UI, tożsamość, funkcje Should | Ikona i nazwa (sprawdzona dostępność w Play), ekran pusty/błędu, tryb ciemny, ulubione, szukanie, filtr regionu, udostępnianie; ocena dostępności (rozmiary czcionek, kontrast, TalkBack); `isMinifyEnabled` przetestowane | 8 dr |
 | 6 | M6 Gotowość do Play | Komplet wymagań sklepu | Konto deweloperskie, polityka prywatności pod publicznym URL z kontaktem, Data safety, ankieta treści, deklaracja treści AI, grafiki i opisy PL, podpisany AAB (Play App Signing), plan zamkniętego testu | 5 dr |
 | 7 | M7 Zamknięty test | Wymagany test z testerami | Wymagana liczba testerów przez wymagany czas (sprawdzić aktualne zasady dla nowych kont osobistych); zebrany feedback; poprawki | ~3 tyg. kalendarz |
 | 8 | M8 Publikacja | Wydanie produkcyjne | Zatwierdzenie przez Play; staged rollout 10% → 100%; monitoring Android vitals i kosztu | 2 dr |
 | 9 | M9 Eksploatacja | Stabilny rytm | Cotygodniowy przegląd (≤ 1 h): koszt, liczba newsów, błędy źródeł, próbka jakości; kwartalny przegląd ryzyk i SWOT | ciągle |
 
-Ścieżka krytyczna: M1 → M2 → M3 → M6 → M7 → M8. M4 i M5 mogą iść równolegle do M2/M3, bo apka potrzebuje tylko kontraktu feedu.
+Ścieżka krytyczna: M1 → M2 → M3 → M4 → M4b → M6 → M7 → M8 (ranking jest Must, więc M4b jest przed publikacją; zdarzenia trzeba też zebrać w zamkniętym teście, by ranking miał dane na starcie). M5 może iść równolegle do M2/M3, bo apka potrzebuje tylko kontraktu feedu.
 
 ## Backlog (priorytet: P1 najwyższy)
 
@@ -54,8 +55,13 @@ Szacunki w „dniach roboczych” (dr) dla jednej osoby, ~10 h tygodniowo, więc
 | B-20 | Deklaracja treści AI i ankieta oceny treści | M6 | P1 | R-06 | Formularze wypełnione |
 | B-21 | Podpisany AAB i test instalacji z Play (testy wewnętrzne) | M6 | P1 | R-11 | AAB zainstalowany ze sklepu |
 | B-22 | Rekrutacja testerów do zamkniętego testu | M7 | P1 | R-16 | Wymagana liczba osób dołączyła |
+| B-24 | Decyzja Roberta o ADR-0009: zakres zbieranych zdarzeń, zgoda/przełącznik, dostawca (własna funkcja serverless czy gotowa analityka) | M4b | P1 | R-07 | ADR przyjęty |
+| B-25 | Endpoint zliczający zdarzenia (batch, limity zapytań, brak danych osobowych) | M4b | P1 | R-18 | Testy obciążeniowe i nadużyć |
+| B-26 | Apka: wysyłanie paczek zdarzeń (wyświetlenie, klik, 👍/👎), przełącznik prywatności | M4b | P1 | R-07 | Test na urządzeniu, zgodność z Data safety |
+| B-27 | Kurator: pobranie agregatów, `rank_score`, ocena liczbowa z LLM, eksploracja | M4b | P1 | R-17 | Testy z danymi syntetycznymi; podgląd Top 10 w raporcie |
+| B-28 | Apka: sortowanie po `rank_score` z zachowaniem kolejności offline | M4b | P1 | R-11 | Test migracji Room i sortowania |
 | B-23 | Własna domena dla feedu lub przekierowanie | po M8 | P3 | R-10 | Adres w apce niezależny od GitHuba |
 
 ## Ryzyka planu
 
-Największa niewiadoma to M7 (wymagania zamkniętego testu dla nowych kont osobistych i rekrutacja testerów): zaczynamy ją wcześniej, równolegle z M5. Kolejna to M2 (odpowiedzi wydawców mogą zawęzić listę źródeł i zmienić zakres treści).
+Nowa niewiadoma to M4b: wymóg rankingu dodaje backend i zbieranie danych, więc wydłuża drogę do publikacji i wymaga aktualizacji polityki prywatności (R-07, R-17, R-18). Największa niewiadoma to M7 (wymagania zamkniętego testu dla nowych kont osobistych i rekrutacja testerów): zaczynamy ją wcześniej, równolegle z M5. Kolejna to M2 (odpowiedzi wydawców mogą zawęzić listę źródeł i zmienić zakres treści).

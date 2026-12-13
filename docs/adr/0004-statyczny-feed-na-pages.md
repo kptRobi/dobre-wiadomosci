@@ -11,7 +11,7 @@ Kurator publikuje `feed.json` (`version: 1`) jako statyczny plik na Pages; apka 
 ## Konsekwencje
 + 0 zł, zero serwera, prosty rollback (poprzedni deploy).
 + Kontrakt testowany wspólnym plikiem przykładowym po obu stronach.
-− Brak push, personalizacji i statystyk po stronie serwera.
+− Brak push, personalizacji i statystyk po stronie serwera (statystyki i ranking popularności: zob. ADR-0009, który to częściowo zmienia).
 − Zmiana adresu feedu = wydanie apki; warto rozważyć własną domenę lub przekierowanie (zob. R-10).
 
 ## Alternatywy
