@@ -96,11 +96,12 @@ class FeedSyncTest {
 
     @Test
     fun `stare newsy sa usuwane poza ulubionymi`() = runBlocking<Unit> {
-        server.enqueue(MockResponse().setBody(feed("old", "fav", published = "2020-01-01T00:00:00Z")))
+        server.enqueue(MockResponse().setBody(feed("old", "fav")))
         sync().run()
         dao.toggleFavorite("fav")
-        server.enqueue(MockResponse().setBody(feed("new", published = "2027-01-01T00:00:00Z")))
-        sync().run()
+        val later = now + 40L * 24 * 3600 * 1000
+        server.enqueue(MockResponse().setBody(feed("new", published = "2027-01-20T00:00:00Z")))
+        FeedSync(dao, server.url("/feed.json").toString(), context, now = { later }).run()
         assertEquals(setOf("fav", "new"), dao.observe("all", "").first().map { it.id }.toSet())
     }
 }
