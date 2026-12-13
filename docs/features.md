@@ -19,7 +19,7 @@ RICE = (Reach × Impact × Confidence) / Effort, gdzie:
 | F-05 | Polityka prywatności, ikona, opisy sklepu | Wymóg Play | Szkic |
 | F-13 | Zbiór etykietowany i ewaluacja jakości | R-02 | Brak |
 | F-14 | Raport przebiegu kuratora i alarm „feed nieaktualny” | R-14, R-15 | Brak |
-| F-23 | **Ranking popularności**: kolejność newsów wg jakości, świeżości i wygładzonego CTR, najlepsze na górze (decyzja Roberta: Must) | Cel produktu „najlepsze na wierzch”, ADR-0009 | Brak |
+| F-23 | **Ranking popularności**: kolejność newsów: 50% ocena wartości przez LLM („specjalista”), 50% sygnał od użytkowników („lud”: CTR, 👍/👎), do tego świeżość (decyzja Roberta: Must) | Cel produktu „najlepsze na wierzch”, ADR-0009 | Brak |
 | F-19 | **Anonimowe zliczanie zdarzeń** (wyświetlenie, klik, 👍/👎) przez mały endpoint; warunek F-23 | ADR-0009, R-07, R-18 | Brak |
 | F-24 | Liczbowa ocena „jak bardzo podnosi na duchu” z kuratora (wartość startowa rankingu i zimny start) | Ranking bez danych | Brak |
 | F-15 | Ekran pusty i błędu (pierwsze uruchomienie bez sieci) | Jakość na starcie | Do sprawdzenia |
