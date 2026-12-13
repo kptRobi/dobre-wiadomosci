@@ -60,6 +60,9 @@ Szacunki w „dniach roboczych” (dr) dla jednej osoby, ~10 h tygodniowo, więc
 | B-26 | Apka: wysyłanie paczek zdarzeń (wyświetlenie, klik, 👍/👎), przełącznik prywatności | M4b | P1 | R-07 | Test na urządzeniu, zgodność z Data safety |
 | B-27 | Kurator: pobranie agregatów, `rank_score`, ocena liczbowa z LLM, eksploracja | M4b | P1 | R-17 | Testy z danymi syntetycznymi; podgląd Top 10 w raporcie |
 | B-28 | Apka: sortowanie po `rank_score` z zachowaniem kolejności offline | M4b | P1 | R-11 | Test migracji Room i sortowania |
+| B-29 | ADR-0010: grupowanie wydarzeń z ≥ 2 źródeł (odkrywanie, np. GDELT po sprawdzeniu warunków) i respektowanie robots.txt/TDMRep | M2 | P1 | R-01, R-19 | Test na próbce: każde wydarzenie ma ≥ 2 niezależnych wydawców |
+| B-30 | Kurator: ekstrakcja faktów, pisanie własnego tekstu, przebieg weryfikujący (fail-closed) | M3 | P1 | R-04, R-21 | Zbiór testowy: ≤ 2% zdań bez pokrycia w źródłach |
+| B-31 | Karta newsa: „Napisane przez AI”, lista źródeł z linkami, „Zgłoś błąd”; procedura sprostowań | M6 | P1 | R-06, R-21 | Zgodne z Play i AI Act art. 50 (do potwierdzenia) |
 | B-23 | Własna domena dla feedu lub przekierowanie | po M8 | P3 | R-10 | Adres w apce niezależny od GitHuba |
 
 ## Ryzyka planu
