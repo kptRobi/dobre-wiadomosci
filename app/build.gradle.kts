@@ -109,6 +109,8 @@ kover {
                     "pl.dobrenewsy.ui.NewsAppKt*", "pl.dobrenewsy.ui.ThemeKt*", "pl.dobrenewsy.ui.ComposableSingletons*",
                     "pl.dobrenewsy.MainActivity*", "pl.dobrenewsy.BuildConfig", "pl.dobrenewsy.data.AppDatabase_Impl*",
                     "pl.dobrenewsy.data.NewsDao_Impl*",
+                    // Cienki klej systemowy (planowanie WorkManager, inicjalizacja): sprawdza go emulator.
+                    "pl.dobrenewsy.App", "pl.dobrenewsy.sync.SyncWorker*",
                 )
             }
         }
