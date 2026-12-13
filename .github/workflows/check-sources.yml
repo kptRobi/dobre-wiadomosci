@@ -1,0 +1,23 @@
+name: Weryfikacja źródeł RSS
+
+# Raz w tygodniu (i na żądanie) sprawdza, czy adresy z curator/sources.json odpowiadają i mają świeże wpisy.
+# Nie wymaga sekretów. Wynik w zakładce Summary przebiegu.
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sprawdź źródła
+        run: python -m curator.check_sources --strict | tee -a "$GITHUB_STEP_SUMMARY"
