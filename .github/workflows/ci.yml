@@ -49,7 +49,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Testy jednostkowe i build debug
         run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --stacktrace
-      - name: Pokrycie (Kover): raport i próg
+      - name: "Pokrycie (Kover): raport i próg"
         run: ./gradlew :core:koverVerify :app:koverVerifyDebug :core:koverXmlReport :app:koverXmlReportDebug --stacktrace
       - name: Podsumowanie pokrycia
         if: always()
