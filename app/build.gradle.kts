@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kover)
 }
 
 android {
@@ -15,6 +16,7 @@ android {
         targetSdk = 36
         versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "FEED_URL", "\"${project.findProperty("feedUrl")}\"")
     }
 
@@ -48,6 +50,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true // Robolectric
+    }
+    sourceSets {
+        // Schemat Room przydaje się testom migracji w przyszłości.
+        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    }
 }
 
 ksp {
@@ -76,4 +86,34 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Czysty interfejs Compose sprawdzają testy instrumentacyjne na emulatorze (Kover ich nie liczy).
+                classes(
+                    "pl.dobrenewsy.ui.NewsAppKt*", "pl.dobrenewsy.ui.ThemeKt*", "pl.dobrenewsy.ui.ComposableSingletons*",
+                    "pl.dobrenewsy.MainActivity*", "pl.dobrenewsy.BuildConfig", "pl.dobrenewsy.data.AppDatabase_Impl*",
+                    "pl.dobrenewsy.data.NewsDao_Impl*",
+                )
+            }
+        }
+        verify {
+            rule { minBound(70) }
+        }
+    }
 }
