@@ -31,7 +31,7 @@ class NewsDaoTest {
         NewsEntity(id, title, summary, "https://example.org/$id", "Demo", region, "pl", published, false, 1)
 
     @Test
-    fun `sortuje od najnowszych i filtruje po regionie`() = runBlocking {
+    fun `sortuje od najnowszych i filtruje po regionie`() = runBlocking<Unit> {
         dao.upsert(listOf(n("a", published = 1), n("b", region = "world", published = 3), n("c", published = 2)))
         assertEquals(listOf("b", "c", "a"), dao.observe("all", "").first().map { it.id })
         assertEquals(listOf("c", "a"), dao.observe("pl", "").first().map { it.id })
@@ -39,13 +39,13 @@ class NewsDaoTest {
     }
 
     @Test
-    fun `wyszukiwanie w tytule i skrocie`() = runBlocking {
+    fun `wyszukiwanie w tytule i skrocie`() = runBlocking<Unit> {
         dao.upsert(listOf(n("a", title = "Szczepionka działa"), n("b", summary = "o szczepionce"), n("c")))
         assertEquals(setOf("a", "b"), dao.observe("all", "szczepion").first().map { it.id }.toSet())
     }
 
     @Test
-    fun `upsert aktualizuje tresc i zachowuje ulubione`() = runBlocking {
+    fun `upsert aktualizuje tresc i zachowuje ulubione`() = runBlocking<Unit> {
         dao.upsert(listOf(n("a", title = "stary")))
         dao.toggleFavorite("a")
         dao.upsert(listOf(n("a", title = "nowy")))
@@ -54,7 +54,7 @@ class NewsDaoTest {
     }
 
     @Test
-    fun `toggleFavorite przelacza w obie strony`() = runBlocking {
+    fun `toggleFavorite przelacza w obie strony`() = runBlocking<Unit> {
         dao.upsert(listOf(n("a")))
         dao.toggleFavorite("a")
         assertEquals(1, dao.observe("fav", "").first().size)
@@ -63,7 +63,7 @@ class NewsDaoTest {
     }
 
     @Test
-    fun `replaceSources zastepuje liste`() = runBlocking {
+    fun `replaceSources zastepuje liste`() = runBlocking<Unit> {
         dao.replaceSources(listOf(SourceEntity("B", "u"), SourceEntity("A", "u")))
         dao.replaceSources(listOf(SourceEntity("C", "u")))
         assertEquals(listOf("C"), dao.observeSources().first().map { it.name })

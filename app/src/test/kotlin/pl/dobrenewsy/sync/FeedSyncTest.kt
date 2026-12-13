@@ -48,7 +48,7 @@ class FeedSyncTest {
             "]}"
 
     @Test
-    fun `zapisuje newsy i zrodla oraz znacznik synchronizacji`() = runBlocking {
+    fun `zapisuje newsy i zrodla oraz znacznik synchronizacji`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody(feed("a", "b")))
         assertEquals(SyncResult.Ok(2), sync().run())
         assertEquals(2, dao.count())
@@ -57,7 +57,7 @@ class FeedSyncTest {
     }
 
     @Test
-    fun `kolejna synchronizacja nie zdejmuje ulubionych`() = runBlocking {
+    fun `kolejna synchronizacja nie zdejmuje ulubionych`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody(feed("a")))
         sync().run()
         dao.toggleFavorite("a")
@@ -67,7 +67,7 @@ class FeedSyncTest {
     }
 
     @Test
-    fun `blad HTTP to Offline a baza zostaje`() = runBlocking {
+    fun `blad HTTP to Offline a baza zostaje`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody(feed("a")))
         sync().run()
         server.enqueue(MockResponse().setResponseCode(503))
@@ -76,26 +76,26 @@ class FeedSyncTest {
     }
 
     @Test
-    fun `zerwane polaczenie to Offline`() = runBlocking {
+    fun `zerwane polaczenie to Offline`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
         assertIs<SyncResult.Offline>(sync().run())
     }
 
     @Test
-    fun `niepoprawny feed to BadFeed`() = runBlocking {
+    fun `niepoprawny feed to BadFeed`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody("to nie json"))
         assertIs<SyncResult.BadFeed>(sync().run())
         assertEquals(0, dao.count())
     }
 
     @Test
-    fun `zbyt duzy feed jest odrzucany`() = runBlocking {
+    fun `zbyt duzy feed jest odrzucany`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody("x".repeat((FeedSync.MAX_BYTES + 10).toInt())))
         assertIs<SyncResult.Offline>(sync().run())
     }
 
     @Test
-    fun `stare newsy sa usuwane poza ulubionymi`() = runBlocking {
+    fun `stare newsy sa usuwane poza ulubionymi`() = runBlocking<Unit> {
         server.enqueue(MockResponse().setBody(feed("old", "fav", published = "2020-01-01T00:00:00Z")))
         sync().run()
         dao.toggleFavorite("fav")

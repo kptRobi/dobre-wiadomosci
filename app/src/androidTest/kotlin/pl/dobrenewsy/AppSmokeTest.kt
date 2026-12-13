@@ -27,7 +27,7 @@ class AppSmokeTest {
     }
 
     @Test
-    fun roomRoundTripOnDevice() = runBlocking {
+    fun roomRoundTripOnDevice() = runBlocking<Unit> {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         val db = Room.inMemoryDatabaseBuilder(ctx, AppDatabase::class.java).build()
         try {
