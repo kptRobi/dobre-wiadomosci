@@ -53,17 +53,7 @@ jobs:
         run: ./gradlew :core:koverVerify :app:koverVerifyDebug :core:koverXmlReport :app:koverXmlReportDebug --stacktrace
       - name: Podsumowanie pokrycia
         if: always()
-        run: |
-          for f in core/build/reports/kover/report.xml app/build/reports/kover/reportDebug.xml; do
-            [ -f "$f" ] && python3 - "$f" >> "$GITHUB_STEP_SUMMARY" <<'PY'
-          import sys, xml.etree.ElementTree as ET
-          r = ET.parse(sys.argv[1]).getroot()
-          for c in r.findall("counter"):
-              if c.get("type") in ("LINE", "BRANCH"):
-                  m, cv = int(c.get("missed")), int(c.get("covered"))
-                  print(f"- {sys.argv[1].split('/')[0]} {c.get('type')}: {100*cv/max(m+cv,1):.1f}%")
-          PY
-          done
+        run: python3 scripts/kover_summary.py core/build/reports/kover/report.xml app/build/reports/kover/reportDebug.xml >> "$GITHUB_STEP_SUMMARY"
       - name: Sprawdź, że :app był w buildzie
         run: test -f app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
