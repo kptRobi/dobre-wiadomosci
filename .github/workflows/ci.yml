@@ -48,7 +48,13 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Testy jednostkowe i build debug
-        run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --stacktrace
+        # Maven Central bywa chwilowo odpowiada 429 (Too Many Requests), więc do 3 prób.
+        run: |
+          for i in 1 2 3; do
+            ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --stacktrace && exit 0
+            echo "Próba $i nieudana, ponawiam za 30 s"; sleep 30
+          done
+          exit 1
       - name: "Pokrycie (Kover): raport i próg"
         run: ./gradlew :core:koverVerify :app:koverVerifyDebug :core:koverXmlReport :app:koverXmlReportDebug --stacktrace
       - name: Podsumowanie pokrycia
