@@ -14,6 +14,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -54,6 +55,16 @@ class NewsViewModelTest {
 
     private val feed = """{"version":1,"items":[{"id":"a","title":"A","url":"https://e.org/a","published":"2026-12-12T10:00:00Z"}]}"""
 
+    /** FeedSync i Room działają na prawdziwych wątkach (IO), więc obok wirtualnego czasu czekamy też realnie. */
+    private suspend fun TestScope.settle(cond: suspend () -> Boolean) {
+        repeat(400) {
+            advanceUntilIdle()
+            if (cond()) return
+            Thread.sleep(25)
+        }
+        throw AssertionError("warunek nie został spełniony w czasie")
+    }
+
     @Test
     fun `swieza synchronizacja nie odswieza przy starcie`() = runTest(dispatcher) {
         SyncStatus.markSynced(context, 10L * 3600 * 1000)
@@ -66,17 +77,17 @@ class NewsViewModelTest {
     @Test
     fun `nieaktualne dane odswiezaja sie przy starcie`() = runTest(dispatcher) {
         server.enqueue(MockResponse().setBody(feed))
-        vm()
-        advanceUntilIdle()
-        assertEquals(1, server.requestCount)
+        val vm = vm()
+        settle { server.requestCount == 1 && !vm.refreshing.value }
         assertEquals(1, db.news().count())
+        assertNull(vm.message.value)
     }
 
     @Test
-    fun `brak sieci pokazuje komunikat a messageShown go czyści`() = runTest(dispatcher) {
+    fun `brak sieci pokazuje komunikat a messageShown go czysci`() = runTest(dispatcher) {
         server.enqueue(MockResponse().setResponseCode(500))
         val vm = vm()
-        advanceUntilIdle()
+        settle { server.requestCount == 1 && !vm.refreshing.value }
         assertNotNull(vm.message.value)
         vm.messageShown()
         assertNull(vm.message.value)
@@ -86,23 +97,28 @@ class NewsViewModelTest {
     fun `niepoprawny feed pokazuje komunikat`() = runTest(dispatcher) {
         server.enqueue(MockResponse().setBody("śmieci"))
         val vm = vm()
-        advanceUntilIdle()
+        settle { server.requestCount == 1 && !vm.refreshing.value }
         assertNotNull(vm.message.value)
     }
 
     @Test
-    fun `ulubione i filtry dzialaja`() = runTest(dispatcher) {
+    fun `filtr ulubionych i szukanie`() = runTest(dispatcher) {
+        SyncStatus.markSynced(context, 10L * 3600 * 1000)
+        db.news().upsert(listOf(NewsEntity("a", "A", "", "https://e.org/a", "S", "pl", "pl", 1, false, 1)))
+        db.news().toggleFavorite("a")
+        val vm = vm()
+        vm.filter.value = NewsFilter.FAV
+        vm.query.value = " A "
+        backgroundScope.launch { vm.items.collect {} }
+        settle { vm.items.value.map { it.id } == listOf("a") }
+    }
+
+    @Test
+    fun `toggleFavorite zapisuje w bazie`() = runTest(dispatcher) {
         SyncStatus.markSynced(context, 10L * 3600 * 1000)
         db.news().upsert(listOf(NewsEntity("a", "A", "", "https://e.org/a", "S", "pl", "pl", 1, false, 1)))
         val vm = vm()
         vm.toggleFavorite("a")
-        advanceUntilIdle()
-        vm.filter.value = NewsFilter.FAV
-        vm.query.value = " A "
-        val job = backgroundScope.launch { vm.items.collect {} }
-        advanceUntilIdle()
-        assertEquals(listOf("a"), vm.items.value.map { it.id })
-        assertEquals(listOf("a"), db.news().observe("fav", "").first().map { it.id })
-        job.cancel()
+        settle { db.news().observe("fav", "").first().isNotEmpty() }
     }
 }
