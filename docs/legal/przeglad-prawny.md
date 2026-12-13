@@ -4,6 +4,10 @@
 
 Rejestr źródeł RSS z werdyktami: [rejestr-zrodel.md](rejestr-zrodel.md).
 
+## 0. Decyzja po przeglądzie (2026-12-13)
+
+Robert zdecydował, że wersja 1 publikuje wyłącznie **własne teksty AI napisane z co najmniej dwóch źródeł** ([ADR-0010](../adr/0010-wlasne-teksty-ai-z-min-2-zrodel.md)). To zmniejsza ryzyko praw autorskich i pokrewnych, ale przesuwa ciężar na odpowiedzialność za treść (R-21), regulaminy pobierania pełnych tekstów i TDM. Rejestr źródeł poniżej dotyczy źródeł, z których wolno nam pobierać i na których opieramy fakty. Wnioski z pkt 2 o „skrócie” czytać jako dotyczące toru „źródło ze zgodą”.
+
 ## 1. Najważniejsze wnioski
 
 1. **Dziś większość źródeł z `sources.json` nie ma zgody na nasz model użycia.** Z 12 wpisów: 6 do wyłączenia od razu (4× Google News, BBC, Good News Network), 5 do wyłączenia do wyjaśnienia, 1 warunkowo OK (Nauka w Polsce). Szczegóły w rejestrze.
