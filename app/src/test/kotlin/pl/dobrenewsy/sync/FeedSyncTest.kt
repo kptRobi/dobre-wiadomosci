@@ -25,7 +25,7 @@ class FeedSyncTest {
     private lateinit var db: AppDatabase
     private lateinit var dao: NewsDao
     private val context: Context get() = ApplicationProvider.getApplicationContext()
-    private val now = 1_800_000_000_000L
+    private val now = 1_797_120_000_000L // 2026-12-13
 
     @BeforeTest
     fun setUp() {
