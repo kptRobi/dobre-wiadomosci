@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kover)
 }
 
 java {
@@ -21,4 +22,12 @@ dependencies {
 
 tasks.test {
     useJUnit()
+}
+
+kover {
+    reports {
+        verify {
+            rule { minBound(90) }
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package pl.dobrenewsy.ui
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -15,8 +16,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pl.dobrenewsy.App
+import pl.dobrenewsy.data.NewsDao
 import pl.dobrenewsy.data.NewsEntity
 import pl.dobrenewsy.data.SourceEntity
+import pl.dobrenewsy.sync.FeedSync
 import pl.dobrenewsy.sync.SyncResult
 import pl.dobrenewsy.sync.SyncStatus
 
@@ -28,14 +31,18 @@ enum class NewsFilter(val key: String, val label: String) {
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class NewsViewModel(private val app: App) : ViewModel() {
-    private val dao = app.db.news()
+class NewsViewModel(
+    private val dao: NewsDao,
+    private val feedSync: FeedSync,
+    private val context: Context,
+    private val clock: () -> Long = System::currentTimeMillis,
+) : ViewModel() {
 
     val filter = MutableStateFlow(NewsFilter.ALL)
     val query = MutableStateFlow("")
     val refreshing = MutableStateFlow(false)
     val message = MutableStateFlow<String?>(null)
-    val lastSync = MutableStateFlow(SyncStatus.lastSync(app))
+    val lastSync = MutableStateFlow(SyncStatus.lastSync(context))
 
     val items: StateFlow<List<NewsEntity>> = combine(filter, query) { f, q -> f.key to q.trim() }
         .flatMapLatest { (f, q) -> dao.observe(f, q) }
@@ -46,19 +53,19 @@ class NewsViewModel(private val app: App) : ViewModel() {
 
     init {
         // Pierwsze uruchomienie lub dawno bez synchronizacji: odśwież od razu (offline też działa, bo UI czyta z bazy).
-        if (System.currentTimeMillis() - lastSync.value > STALE_MS) refresh()
+        if (clock() - lastSync.value > STALE_MS) refresh()
     }
 
     fun refresh() {
         if (refreshing.value) return
         viewModelScope.launch {
             refreshing.value = true
-            message.value = when (val r = app.feedSync.run()) {
+            message.value = when (val r = feedSync.run()) {
                 is SyncResult.Ok -> null
                 is SyncResult.Offline -> "Brak połączenia. Pokazuję zapisane newsy."
                 is SyncResult.BadFeed -> "Serwer zwrócił niepoprawne dane. Pokazuję zapisane newsy."
             }
-            lastSync.update { SyncStatus.lastSync(app) }
+            lastSync.update { SyncStatus.lastSync(context) }
             refreshing.value = false
         }
     }
@@ -69,7 +76,10 @@ class NewsViewModel(private val app: App) : ViewModel() {
     companion object {
         const val STALE_MS = 60L * 60 * 1000
         val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { NewsViewModel(this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as App) }
+            initializer {
+                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as App
+                NewsViewModel(app.db.news(), app.feedSync, app)
+            }
         }
     }
 }
