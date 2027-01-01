@@ -11,5 +11,6 @@ Format: Kontekst, Decyzja, Konsekwencje, Alternatywy. Status: Proponowana / Przy
 | [0005](0005-tani-model-i-weto-slownikowe.md) | Tani model + weto słownikowe + sufit kosztu | Przyjęta |
 | [0006](0006-konserwatywne-odrzucanie.md) | Fail-closed: w razie wątpliwości odrzuć | Przyjęta |
 | [0007](0007-repo-publiczne-i-domyslna-galaz.md) | Repo publiczne i domyślna gałąź `main` | Proponowana |
-| [0008](0008-tylko-tytul-skrot-link.md) | Pokazujemy tylko tytuł, skrót i link | Przyjęta |
+| [0008](0008-tylko-tytul-skrot-link.md) | Pokazujemy tylko tytuł, skrót i link | Przyjęta (w wersji 1 ograniczona przez ADR-0010) |
 | [0009](0009-ranking-popularnosci-i-zliczanie-zdarzen.md) | Ranking popularności i anonimowe zliczanie zdarzeń (zmienia założenia ADR-0004) | Proponowana |
+| [0010](0010-wlasne-teksty-ai-z-min-2-zrodel.md) | Wersja 1: wyłącznie własne teksty AI z min. 2 źródeł | Przyjęta |

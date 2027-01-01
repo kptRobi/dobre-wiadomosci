@@ -9,6 +9,7 @@ Dokumenty powstały na bazie [PLAN.md](PLAN.md) (skrót decyzji) i stanu repozyt
 | [roadmap.md](roadmap.md) | Fazy i kamienie milowe, backlog, Definition of Done, kryteria ukończenia faz |
 | [swot.md](swot.md) | Analiza SWOT z wnioskami strategicznymi (TOWS) |
 | [risks.md](risks.md) | Rejestr ryzyk: prawdopodobieństwo, wpływ, mitygacja, właściciel, wyzwalacz |
+| [legal/](legal/przeglad-prawny.md) | Przegląd prawny i regulaminów (autorskie, RODO, Play, Anthropic, GitHub), [rejestr źródeł](legal/rejestr-zrodel.md) z werdyktami |
 | [features.md](features.md) | Lista potencjalnych funkcji, priorytetyzacja MoSCoW i RICE |
 
 **Zasady ogólne.** Praca iteracyjna, małe PR-y, jedno repo (monorepo). Każda istotna decyzja trafia do ADR. Ryzyka przeglądamy na końcu każdej fazy. Priorytet ma ścieżka krytyczna do pierwszej publikacji: *działający feed → apka na realnym telefonie → wymagania Play*.

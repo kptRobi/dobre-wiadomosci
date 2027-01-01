@@ -1,6 +1,6 @@
 # ADR-0008: Pokazujemy tylko tytuł, skrót i link
 
-Status: Przyjęta
+Status: Przyjęta. **Wersja 1 nie publikuje skrótów pojedynczych źródeł, zob. [ADR-0010](0010-wlasne-teksty-ai-z-min-2-zrodel.md); ten ADR dotyczy toru „źródło ze zgodą”.**
 
 ## Kontekst
 Treść wydawców podlega prawu autorskiemu i regulaminom feedów (część zabrania użycia komercyjnego).
